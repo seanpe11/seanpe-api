@@ -1,0 +1,450 @@
+[
+  {
+    "quote": "Have faith in yourself too and don't settle for anything less than what you can become. It's our every day decisions that dictate who we are and will be, anyway, so make sure to make every day count.",
+    "author": "Her <3",
+    "source": "Personal",
+    "category": "growth",
+    "tags": ["faith", "decisions", "potential"]
+  },
+  {
+    "quote": "If you spend too much thinking about a thing, you'll never get it done. Make at least one definite move daily toward your goal.",
+    "author": "Bruce Lee",
+    "source": "Unknown",
+    "category": "growth",
+    "tags": ["action", "goals", "progress"]
+  },
+  {
+    "quote": "You want some sort of mix of contentment and commitment. Be content with what your actions and who you are, because you made a commitment to grow and you've committed a lot of effort.",
+    "author": "Sean Pe",
+    "source": "Personal",
+    "category": "growth",
+    "tags": ["contentment", "commitment", "self-acceptance"]
+  },
+  {
+    "quote": "Values you can't control aren't good values to have. Focus on things like honesty, kindness, instead of things you can't control such as popularity.",
+    "author": "Mark Manson",
+    "source": "Unknown",
+    "category": "growth",
+    "tags": ["values", "control", "stoicism"]
+  },
+  {
+    "quote": "Focus on joy in the now.",
+    "author": "Mark Manson",
+    "source": "Unknown",
+    "category": "growth",
+    "tags": ["presence", "joy", "mindfulness"]
+  },
+  {
+    "quote": "What you think is the ceiling is not. Go higher to get past that 40%.",
+    "author": "Sean Pe",
+    "source": "Personal",
+    "category": "growth",
+    "tags": ["limits", "potential", "40-percent-rule"]
+  },
+  {
+    "quote": "THE SELF IS DIFFERENT FROM THE MIND. Learn to control your mind, learn to separate itself, learn to find your real self. Underneath all of the muck, your true self is down there deep and you want to find it and not let the shit control you.",
+    "author": "Sean Pe",
+    "source": "Personal",
+    "category": "growth",
+    "tags": ["mind", "self", "identity", "control"]
+  },
+  {
+    "quote": "Whatever character I want to gravitate towards... One day I could be Ryuk or another day I could be L. It's not a line, it's not linear, it's a big gray area. Never have a limiting factor in your imagination.",
+    "author": "Izzy Adesanya",
+    "source": "Interview",
+    "category": "growth",
+    "tags": ["imagination", "identity", "flexibility"]
+  },
+  {
+    "quote": "Always be yourself, express yourself, have faith in yourself, do not go out and look for a successful personality and duplicate it.",
+    "author": "Bruce Lee",
+    "source": "Unknown",
+    "category": "growth",
+    "tags": ["authenticity", "self-expression", "identity"]
+  },
+  {
+    "quote": "Prepare yourself for your DHARMA. You didn't miss your chance; you missed a chance. More will come. Missing a chance is tied to your karma; it's a wake up call to let you know that this is real shit, so you better be ready for the next one.",
+    "author": "Dr. K",
+    "source": "HealthyGamerGG",
+    "category": "growth",
+    "tags": ["dharma", "opportunity", "preparation"]
+  },
+  {
+    "quote": "Adversity introduces a man to himself.",
+    "author": "Albert Einstein",
+    "source": "Unknown",
+    "category": "growth",
+    "tags": ["adversity", "self-discovery", "challenges"]
+  },
+  {
+    "quote": "Don't compare yourself to others; compare yourself to who you were yesterday.",
+    "author": "David Goggins",
+    "source": "Unknown",
+    "category": "growth",
+    "tags": ["comparison", "progress", "self-improvement"]
+  },
+  {
+    "quote": "You need to have an identity that's based on yourself in isolation, not in relation to someone else.",
+    "author": "Dr. K",
+    "source": "HealthyGamerGG",
+    "category": "growth",
+    "tags": ["identity", "independence", "self"]
+  },
+  {
+    "quote": "Calm the mind, and then you can let things sink in. Thoughts bubble up, and that's a result of your subconscious beliefs. The secret is to calm the mind, and plant better beliefs so that when they do bubble up, it's positive.",
+    "author": "Dr. K",
+    "source": "HealthyGamerGG",
+    "category": "growth",
+    "tags": ["mind", "beliefs", "meditation", "subconscious"]
+  },
+  {
+    "quote": "Raise the ceiling and raise the basement.",
+    "author": "Ryan Hall",
+    "source": "Unknown",
+    "category": "growth",
+    "tags": ["improvement", "consistency", "potential"]
+  },
+  {
+    "quote": "YOU CAN'T CHANGE WITHOUT ACCEPTING THAT THERE'S A PROBLEM. Changing STARTS WITH ACCEPTANCE. It's not 'accept or change', it's ACCEPT THEN CHANGE.",
+    "author": "Dr. K",
+    "source": "HealthyGamerGG",
+    "category": "growth",
+    "tags": ["acceptance", "change", "self-awareness"]
+  },
+  {
+    "quote": "Don't think of your actions as habits, think of them as decisions.",
+    "author": "Krisvin Briones",
+    "source": "Personal",
+    "category": "growth",
+    "tags": ["habits", "decisions", "agency"]
+  },
+  {
+    "quote": "All models are wrong, but some are useful.",
+    "author": "George Box",
+    "source": "Statistics",
+    "category": "learning",
+    "tags": ["models", "thinking", "pragmatism"]
+  },
+  {
+    "quote": "Nothing is ever all encompassing; the truth is much too complicated for that. Find as many tools to explain and deal with those aspects of your life, but keep in mind the scope and limitations of each.",
+    "author": "Sean Pe",
+    "source": "Personal",
+    "category": "learning",
+    "tags": ["truth", "tools", "nuance", "mental-models"]
+  },
+  {
+    "quote": "Absorb what is useful, discard what is useless, and add what is specifically your own.",
+    "author": "Bruce Lee",
+    "source": "Unknown",
+    "category": "learning",
+    "tags": ["learning", "adaptation", "personalization"]
+  },
+  {
+    "quote": "The possession of anything begins in the mind.",
+    "author": "Bruce Lee",
+    "source": "Unknown",
+    "category": "learning",
+    "tags": ["mind", "manifestation", "visualization"]
+  },
+  {
+    "quote": "A goal is not always meant to be reached. It often serves simply as something to aim at.",
+    "author": "Bruce Lee",
+    "source": "Unknown",
+    "category": "learning",
+    "tags": ["goals", "direction", "purpose"]
+  },
+  {
+    "quote": "Life's battles don't always go to the stronger or faster man, but sooner or later, the man who wins is the man who thinks he can.",
+    "author": "Bruce Lee",
+    "source": "Unknown",
+    "category": "learning",
+    "tags": ["mindset", "belief", "winning"]
+  },
+  {
+    "quote": "I will take responsibility for what I have done. If I must fall, I will rise each time a better man.",
+    "author": "Dalinar",
+    "source": "Oathbringer by Brandon Sanderson",
+    "category": "learning",
+    "tags": ["responsibility", "resilience", "growth", "fiction"]
+  },
+  {
+    "quote": "The most important step a man can take. It's not the first one, is it? It's the next one. Always the next step.",
+    "author": "Dalinar",
+    "source": "Oathbringer by Brandon Sanderson",
+    "category": "learning",
+    "tags": ["progress", "perseverance", "action", "fiction"]
+  },
+  {
+    "quote": "If I would have to go back in time and tell the kid that I was, that one day I would become world champion in mixed martial art, I think I will believe because I always knew that I had all the tools. I worked very hard. And also I was very lucky because I had the chance to meet incredible mentors, and the stars were all aligned for me. When a door opened for me, I was getting in. If the doors were all closed, I was breaking it in to create my own opportunity.",
+    "author": "George St-Pierre",
+    "source": "Interview",
+    "category": "confidence",
+    "tags": ["belief", "hard-work", "opportunity", "mentors"]
+  },
+  {
+    "quote": "Only the disciplined ones in life are truly free. If you are undisciplined you are a slave to your moods and passions.",
+    "author": "Eliud Kipchoge",
+    "source": "Unknown",
+    "category": "focus",
+    "tags": ["discipline", "freedom", "control"]
+  },
+  {
+    "quote": "Each hour of the week is dedicated to a particular task and when that hour shows up in real time, he focuses 100% on that task. That's how I do it too because it's the only way to minimize wasted hours.",
+    "author": "David Goggins",
+    "source": "Can't Hurt Me",
+    "category": "focus",
+    "tags": ["time-management", "focus", "productivity"]
+  },
+  {
+    "quote": "Clicking is facilitated by the concentration of the mind. Logic and reasoning make common sense, but understanding only comes after concentrating and really letting it in. Understanding begets action.",
+    "author": "Dr. K",
+    "source": "HealthyGamerGG",
+    "category": "focus",
+    "tags": ["concentration", "understanding", "action"]
+  },
+  {
+    "quote": "What's OP is studying two hours a day. Make class the review; dedicated focus is the key. I'm not that much smarter than everyone else, but I know I can concentrate better than anyone else.",
+    "author": "Dr. K",
+    "source": "HealthyGamerGG",
+    "category": "focus",
+    "tags": ["study", "focus", "concentration", "learning"]
+  },
+  {
+    "quote": "The successful warrior is the average man, with laser-like focus.",
+    "author": "Bruce Lee",
+    "source": "Unknown",
+    "category": "focus",
+    "tags": ["focus", "success", "average"]
+  },
+  {
+    "quote": "Keep your eyes on the problem, not the distraction.",
+    "author": "Jason Wilson",
+    "source": "Unknown",
+    "category": "focus",
+    "tags": ["focus", "distraction", "problem-solving"]
+  },
+  {
+    "quote": "Don't practice too much at first, or you're likely to develop incorrect patterns or movements. Instead, begin with a few laps, maintaining intense concentration and motivation. If you begin to repeat an error, or if your concentration or attention starts to fade, if you start to become casual, then stop. Clear your head, get your concentration and motivation back, then go again.",
+    "author": "Ross Bentley",
+    "source": "Speed Secrets: Professional Race Driving Techniques",
+    "category": "focus",
+    "tags": ["practice", "concentration", "deliberate-practice"]
+  },
+  {
+    "quote": "Since you can easily get excited about many things, rotate things so you can get excited about them one at a time and keep the momentum. This is your motivation personality type.",
+    "author": "Dr. K",
+    "source": "HealthyGamerGG",
+    "category": "focus",
+    "tags": ["motivation", "variety", "momentum"]
+  },
+  {
+    "quote": "Remember your priorities - yes you need to cycle to keep things motivated, but make sure that your priorities are being prioritized. Get excited about everything, that way you stay motivated.",
+    "author": "Sean Pe",
+    "source": "Personal",
+    "category": "focus",
+    "tags": ["priorities", "motivation", "excitement"]
+  },
+  {
+    "quote": "He who has a why to live can bear almost any how.",
+    "author": "Nietzsche",
+    "source": "Unknown",
+    "category": "motivation",
+    "tags": ["purpose", "meaning", "resilience"]
+  },
+  {
+    "quote": "Be happy, but never satisfied.",
+    "author": "Bruce Lee",
+    "source": "Unknown",
+    "category": "motivation",
+    "tags": ["happiness", "ambition", "growth"]
+  },
+  {
+    "quote": "Focus on sowing seeds for the future. What circumstances you have are what you have. You're not responsible for what they are; you ARE responsible for the actions you take now.",
+    "author": "Unknown",
+    "source": "Unknown",
+    "category": "motivation",
+    "tags": ["responsibility", "action", "future"]
+  },
+  {
+    "quote": "Speak your truth so no one could ever use your truth against you.",
+    "author": "Charlemagne tha God",
+    "source": "Unknown",
+    "category": "motivation",
+    "tags": ["truth", "vulnerability", "authenticity"]
+  },
+  {
+    "quote": "Consistency over Intensity. By nature intensity can only be done once in a while. If you're going hard every day, you're not really going hard every day. You can't go your max every day; there's a cost to going your max. By definition, if you don't need to take a break you didn't go to your maximum intensity.",
+    "author": "Firas Zahabi",
+    "source": "Joe Rogan Podcast",
+    "category": "motivation",
+    "tags": ["consistency", "intensity", "training", "sustainability"]
+  },
+  {
+    "quote": "Do 70% every day, and then one day go 100%, but go back. When you come back to your 70%, it'll now be 75% of what it was before.",
+    "author": "Firas Zahabi",
+    "source": "Joe Rogan Podcast",
+    "category": "motivation",
+    "tags": ["training", "progress", "consistency"]
+  },
+  {
+    "quote": "The mind has a tactical advantage. The 40% rule is when your mind sees the pain, and uses its tactical advantage and tries to stop you from going forward. Gain control past your governor. Get to the point where your mind says stop. Then take control of it.",
+    "author": "David Goggins",
+    "source": "Can't Hurt Me",
+    "category": "motivation",
+    "tags": ["40-percent-rule", "mind", "limits", "pain"]
+  },
+  {
+    "quote": "Knowing is not enough, we must apply. Willing is not enough, we must do.",
+    "author": "Bruce Lee",
+    "source": "Unknown",
+    "category": "motivation",
+    "tags": ["action", "knowledge", "doing"]
+  },
+  {
+    "quote": "Frame small wins appropriately to snowball and fuel your motivation; motivation is fueled by action, not the other way around.",
+    "author": "Unknown",
+    "source": "Unknown",
+    "category": "motivation",
+    "tags": ["motivation", "action", "wins", "momentum"]
+  },
+  {
+    "quote": "Motivation is simply the act of HOLDING A THOUGHT IN YOUR MIND. Procrastination occurs when other things come into your mind and replace what you're thinking.",
+    "author": "Dr. K",
+    "source": "HealthyGamerGG",
+    "category": "motivation",
+    "tags": ["motivation", "procrastination", "focus", "mind"]
+  },
+  {
+    "quote": "The nature of anxiety is concern about the outcome of an action, not the action itself.",
+    "author": "Dr. K",
+    "source": "HealthyGamerGG",
+    "category": "motivation",
+    "tags": ["anxiety", "outcome", "action"]
+  },
+  {
+    "quote": "Focus on the action, not the goal.",
+    "author": "Dr. K",
+    "source": "HealthyGamerGG",
+    "category": "motivation",
+    "tags": ["action", "goals", "process"]
+  },
+  {
+    "quote": "Just because you are expecting something, doesn't mean you are prepared for it.",
+    "author": "Unknown",
+    "source": "Unknown",
+    "category": "motivation",
+    "tags": ["preparation", "expectations", "readiness"]
+  },
+  {
+    "quote": "Dreams without goals are just dreams and, ultimately, they fuel disappointment. On the road to achieving your dreams you must apply discipline but more importantly consistency. Because without commitment, you'll never start. But without consistency, you'll never finish.",
+    "author": "Denzel Washington",
+    "source": "Speech",
+    "category": "motivation",
+    "tags": ["dreams", "goals", "consistency", "commitment"]
+  },
+  {
+    "quote": "I can't give you the answer. That's your story, that's your thing; you gotta find your own answer.",
+    "author": "Izzy Adesanya",
+    "source": "Interview",
+    "category": "emotional-maturity",
+    "tags": ["self-discovery", "answers", "journey"]
+  },
+  {
+    "quote": "I don't really have to prove anything. I'm able to talk about my feelings and emotions and be really vulnerable to certain people because I kinda want people to relate to get strength and inspiration from my stories but at the same time it lets those feelings not have any control over me because I'm not hiding anything.",
+    "author": "Izzy Adesanya",
+    "source": "Interview",
+    "category": "emotional-maturity",
+    "tags": ["vulnerability", "authenticity", "emotions", "control"]
+  },
+  {
+    "quote": "idk just heal how u can, that's my motto",
+    "author": "Bon",
+    "source": "Personal",
+    "category": "emotional-maturity",
+    "tags": ["healing", "self-care", "simplicity"]
+  },
+  {
+    "quote": "You want dreams and love fulfilled in one reality; this can happen if you sacrifice for each other, but at the same time be clear about what happens.",
+    "author": "Unknown",
+    "source": "Why La La Land's Ending is so Powerful (YouTube)",
+    "category": "emotional-maturity",
+    "tags": ["dreams", "love", "sacrifice", "relationships"]
+  },
+  {
+    "quote": "Think about what paralyzes you: it's not the present. It's the future and the past. The past paralyzes you. The future paralyzes you. The listener doesn't know anything about the past or the future. The listener only knows about the present.",
+    "author": "Dr. K",
+    "source": "HealthyGamerGG",
+    "category": "failure",
+    "tags": ["paralysis", "present", "past", "future", "anxiety"]
+  },
+  {
+    "quote": "One reason for all of his success is because he's come to own his failure in Hell Week, which means it no longer owns him.",
+    "author": "David Goggins",
+    "source": "Can't Hurt Me",
+    "category": "failure",
+    "tags": ["failure", "ownership", "success"]
+  },
+  {
+    "quote": "I'm so worried people would levy criticism against me that I levy it against myself before anyone else can. And I think 'Oh, if I'm self aware about being a douchebag it'll make me less of a douchebag.' but no, it doesn't. Self awareness does not absolve anyone of anything.",
+    "author": "Bo Burnham",
+    "source": "Interview",
+    "category": "failure",
+    "tags": ["self-awareness", "criticism", "accountability"]
+  },
+  {
+    "quote": "The second you start to expect yourself to be perfect every day, the second you expect more of yourself than you're capable of, is the moment you doom yourself to failure. Acknowledge where you are and do the best that you can today, instead of correcting for all the crap you had to deal with in the past; instead of making up for lost time.",
+    "author": "Dr. K",
+    "source": "HealthyGamerGG",
+    "category": "failure",
+    "tags": ["perfectionism", "self-compassion", "present", "expectations"]
+  },
+  {
+    "quote": "Games have trained your brain to be objective-oriented... REFRAME FROM GOALS TO ACTIONS. Give yourself a chance to try. You don't know what's gonna happen; gaming makes you think you're analytical but the real world can't be predicted. Try to focus on what you're learning; try to focus on what you're doing, not on the outcome of what you want. FOCUS ON THE ACTION. Actions are under your control; outcomes are not.",
+    "author": "Dr. K",
+    "source": "HealthyGamerGG",
+    "category": "failure",
+    "tags": ["gaming", "action", "outcomes", "control", "goals"]
+  },
+  {
+    "quote": "If you respond on the 'What if?' you'll get in trouble.",
+    "author": "Jason Wilson",
+    "source": "Unknown",
+    "category": "failure",
+    "tags": ["anxiety", "what-if", "present"]
+  },
+  {
+    "quote": "If you always put a limit on everything you do, physical or anything else, it will spread into your work and your life. There are no limits. There are only plateaus, and you must not stay there, you must go beyond them.",
+    "author": "Bruce Lee",
+    "source": "Unknown",
+    "category": "failure",
+    "tags": ["limits", "plateaus", "growth", "potential"]
+  },
+  {
+    "quote": "If you love life, don't waste time, for time is what life is made of.",
+    "author": "Bruce Lee",
+    "source": "Unknown",
+    "category": "failure",
+    "tags": ["time", "life", "urgency"]
+  },
+  {
+    "quote": "Overthinking and overstressing stuff just keeps you paralyzed in thought; just do.",
+    "author": "Sean Pe",
+    "source": "Personal",
+    "category": "failure",
+    "tags": ["overthinking", "action", "paralysis"]
+  },
+  {
+    "quote": "Social Media exacerbates Fear of Missing Out. It makes you feel as if you're missing out in life, when you should be focused on what ways you can improve your current situation, instead of focusing on what others are doing.",
+    "author": "Dr. K",
+    "source": "HealthyGamerGG",
+    "category": "distractions",
+    "tags": ["social-media", "fomo", "comparison", "focus"]
+  },
+  {
+    "quote": "We are going to die, and that makes us the lucky ones. Most people are never going to die because they are never going to be born. The potential people who could have been here in my place but who will in fact never see the light of day outnumber the sand grains of Arabia.",
+    "author": "Richard Dawkins",
+    "source": "Unweaving the Rainbow: Science, Delusion and the Appetite for Wonder",
+    "category": "growth",
+    "tags": ["mortality", "gratitude", "perspective", "life"]
+  }
+]

@@ -1,0 +1,228 @@
+basePath: /api/v1
+definitions:
+  api.ErrorResponse:
+    properties:
+      error:
+        example: something went wrong
+        type: string
+    type: object
+  api.NotesResponse:
+    properties:
+      message:
+        example: Hello from Sean Pe Api!
+        type: string
+      notes:
+        example:
+        - note1
+        - note2
+        items:
+          type: string
+        type: array
+    type: object
+  db.CreateQuoteParams:
+    properties:
+      author:
+        type: string
+      category:
+        type: string
+      markdown_formatted:
+        type: string
+      quote:
+        type: string
+      source:
+        type: string
+      tags:
+        items:
+          type: string
+        type: array
+    type: object
+  db.SpaPkmsQuote:
+    properties:
+      added:
+        type: string
+      author:
+        type: string
+      category:
+        type: string
+      id:
+        type: integer
+      markdown_formatted:
+        type: string
+      quote:
+        type: string
+      source:
+        type: string
+      tags:
+        items:
+          type: string
+        type: array
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: A general-purpose API server for Sean's k3s cluster homelab
+  title: SeanPe API Server
+  version: 1.0.0
+paths:
+  /pkms/notes:
+    get:
+      description: Placeholder endpoint that returns sample notes
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.NotesResponse'
+      summary: Get notes (placeholder)
+      tags:
+      - pkms
+  /quotes:
+    get:
+      description: Get all quotes ordered by newest first
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/db.SpaPkmsQuote'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      summary: List all quotes
+      tags:
+      - quotes
+    post:
+      consumes:
+      - application/json
+      description: Create a new quote with the provided data
+      parameters:
+      - description: Quote data
+        in: body
+        name: quote
+        required: true
+        schema:
+          $ref: '#/definitions/db.CreateQuoteParams'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/db.SpaPkmsQuote'
+        "400":
+          description: Invalid request body
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+        "500":
+          description: Server error
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      summary: Create a new quote
+      tags:
+      - quotes
+  /quotes/{id}:
+    delete:
+      description: Delete a quote by ID
+      parameters:
+      - description: Quote ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No content
+        "400":
+          description: Invalid ID
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+        "404":
+          description: Quote not found
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      summary: Delete a quote
+      tags:
+      - quotes
+    get:
+      description: Get a single quote by its ID
+      parameters:
+      - description: Quote ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/db.SpaPkmsQuote'
+        "400":
+          description: Invalid ID
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+        "404":
+          description: Quote not found
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      summary: Get a quote by ID
+      tags:
+      - quotes
+    put:
+      consumes:
+      - application/json
+      description: Update an existing quote by ID
+      parameters:
+      - description: Quote ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Updated quote data
+        in: body
+        name: quote
+        required: true
+        schema:
+          $ref: '#/definitions/db.CreateQuoteParams'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/db.SpaPkmsQuote'
+        "400":
+          description: Invalid ID or request body
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+        "404":
+          description: Quote not found
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      summary: Update a quote
+      tags:
+      - quotes
+  /quotes/random:
+    get:
+      description: Get a randomly selected quote from the database
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/db.SpaPkmsQuote'
+        "404":
+          description: No quotes found
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      summary: Get a random quote
+      tags:
+      - quotes
+swagger: "2.0"
