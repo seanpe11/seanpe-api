@@ -1,0 +1,7 @@
+CREATE TABLE spa_spoons_entries (
+  id SERIAL PRIMARY KEY,
+  spoon_value INTEGER NOT NULL,
+  task TEXT NOT NULL,
+  recorded_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

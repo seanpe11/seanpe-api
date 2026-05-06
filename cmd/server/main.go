@@ -69,6 +69,9 @@ func main() {
 
 		blogGroup := v1.Group("/blog")
 		api.BlogRouter(blogGroup)
+
+		spoonsGroup := v1.Group("/spoons")
+		api.SpoonRouter(spoonsGroup, queries)
 	}
 
 	// Root endpoint
