@@ -56,8 +56,12 @@ func main() {
 	// Swagger UI route - access at /swagger/index.html
 	router.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 
-	// API v1 routes
-	v1 := router.Group("/api/v1")
+	// API v1 routes. Reads are public; POST/PUT/DELETE need the X-API-Key header.
+	apiKey := os.Getenv("API_KEY")
+	if apiKey == "" {
+		log.Println("Warning: API_KEY not set - write routes will return 503")
+	}
+	v1 := router.Group("/api/v1", api.RequireAPIKeyForWrites(apiKey))
 	{
 		// PKMS routes (existing)
 		pkmsGroup := v1.Group("/pkms")
