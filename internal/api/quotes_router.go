@@ -43,8 +43,6 @@ func getRandomQuote(c *gin.Context, queries *db.Queries) {
 	c.JSON(http.StatusOK, quote)
 }
 
-func getRandomQuote(c *gin.Context, queries *db.Queries)
-
 // listQuotes godoc
 //
 //	@Summary		List all quotes

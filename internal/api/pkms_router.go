@@ -1,7 +1,6 @@
 package api
 
 import (
-	"encoding/json"
 	"net/http"
 
 	"github.com/gin-gonic/gin"
@@ -48,6 +47,6 @@ func getNotes(c *gin.Context) {
 func updateNote(c *gin.Context) {
 	c.JSON(http.StatusAccepted, gin.H{
 		"message": "Updated Note id ",
-		"note":    Note{id: 1, text: "hello"},
+		"note":    Note{ID: 1, Text: "hello"},
 	})
 }
