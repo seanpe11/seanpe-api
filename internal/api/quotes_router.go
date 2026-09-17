@@ -101,6 +101,7 @@ func getQuote(c *gin.Context, queries *db.Queries) {
 //	@Success		201		{object}	db.SpaPkmsQuote
 //	@Failure		400		{object}	ErrorResponse	"Invalid request body"
 //	@Failure		500		{object}	ErrorResponse	"Server error"
+//	@Security	ApiKeyAuth
 //	@Router			/quotes [post]
 func createQuote(c *gin.Context, queries *db.Queries) {
 	// c.ShouldBindJSON is like req.body in Express (with validation)
@@ -130,6 +131,7 @@ func createQuote(c *gin.Context, queries *db.Queries) {
 //	@Success		200		{object}	db.SpaPkmsQuote
 //	@Failure		400		{object}	ErrorResponse	"Invalid ID or request body"
 //	@Failure		404		{object}	ErrorResponse	"Quote not found"
+//	@Security	ApiKeyAuth
 //	@Router			/quotes/{id} [put]
 func updateQuote(c *gin.Context, queries *db.Queries) {
 	idStr := c.Param("id")
@@ -163,6 +165,7 @@ func updateQuote(c *gin.Context, queries *db.Queries) {
 //	@Success		204	"No content"
 //	@Failure		400	{object}	ErrorResponse	"Invalid ID"
 //	@Failure		404	{object}	ErrorResponse	"Quote not found"
+//	@Security	ApiKeyAuth
 //	@Router			/quotes/{id} [delete]
 func deleteQuote(c *gin.Context, queries *db.Queries) {
 	idStr := c.Param("id")

@@ -72,6 +72,7 @@ func getSpoonEntry(c *gin.Context, queries *db.Queries) {
 //	@Success		201		{object}	db.SpaSpoonsEntry
 //	@Failure		400		{object}	ErrorResponse	"Invalid request body"
 //	@Failure		500		{object}	ErrorResponse	"Server error"
+//	@Security	ApiKeyAuth
 //	@Router			/spoons [post]
 func createSpoonEntry(c *gin.Context, queries *db.Queries) {
 	var input db.CreateSpoonEntryParams
@@ -100,6 +101,7 @@ func createSpoonEntry(c *gin.Context, queries *db.Queries) {
 //	@Success		200		{object}	db.SpaSpoonsEntry
 //	@Failure		400		{object}	ErrorResponse	"Invalid ID or request body"
 //	@Failure		404		{object}	ErrorResponse	"Entry not found"
+//	@Security	ApiKeyAuth
 //	@Router			/spoons/{id} [put]
 func updateSpoonEntry(c *gin.Context, queries *db.Queries) {
 	idStr := c.Param("id")
@@ -133,6 +135,7 @@ func updateSpoonEntry(c *gin.Context, queries *db.Queries) {
 //	@Success		204	"No content"
 //	@Failure		400	{object}	ErrorResponse	"Invalid ID"
 //	@Failure		404	{object}	ErrorResponse	"Entry not found"
+//	@Security	ApiKeyAuth
 //	@Router			/spoons/{id} [delete]
 func deleteSpoonEntry(c *gin.Context, queries *db.Queries) {
 	idStr := c.Param("id")

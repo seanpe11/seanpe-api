@@ -4,8 +4,14 @@
 //	@version		1.0.0
 //	@description	A general-purpose API server for Sean's k3s cluster homelab
 //
-//	@host		localhost:8080
+//	@host		api.seanpe.io
 //	@BasePath	/api/v1
+//	@schemes	https
+//
+//	@securityDefinitions.apikey	ApiKeyAuth
+//	@in							header
+//	@name						X-API-Key
+//	@description				Required for POST, PUT and DELETE. Reads are public.
 package main
 
 import (
