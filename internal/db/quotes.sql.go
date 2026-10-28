@@ -14,7 +14,7 @@ import (
 const createQuote = `-- name: CreateQuote :one
 INSERT INTO spa_pkms_quotes (quote, markdown_formatted, author, source, category, tags)
 VALUES ($1, $2, $3, $4, $5, $6)
-RETURNING id, quote, markdown_formatted, author, source, category, tags, added
+RETURNING id, quote, markdown_formatted, author, source, category, tags, added, source_hash
 `
 
 type CreateQuoteParams struct {
@@ -46,6 +46,7 @@ func (q *Queries) CreateQuote(ctx context.Context, arg CreateQuoteParams) (SpaPk
 		&i.Category,
 		pq.Array(&i.Tags),
 		&i.Added,
+		&i.SourceHash,
 	)
 	return i, err
 }
@@ -62,7 +63,7 @@ func (q *Queries) DeleteQuote(ctx context.Context, id int32) error {
 }
 
 const getQuote = `-- name: GetQuote :one
-SELECT id, quote, markdown_formatted, author, source, category, tags, added FROM spa_pkms_quotes
+SELECT id, quote, markdown_formatted, author, source, category, tags, added, source_hash FROM spa_pkms_quotes
 WHERE id = $1
 `
 
@@ -80,12 +81,13 @@ func (q *Queries) GetQuote(ctx context.Context, id int32) (SpaPkmsQuote, error) 
 		&i.Category,
 		pq.Array(&i.Tags),
 		&i.Added,
+		&i.SourceHash,
 	)
 	return i, err
 }
 
 const getQuoteByOffset = `-- name: GetQuoteByOffset :one
-SELECT id, quote, markdown_formatted, author, source, category, tags, added FROM spa_pkms_quotes
+SELECT id, quote, markdown_formatted, author, source, category, tags, added, source_hash FROM spa_pkms_quotes
 LIMIT 1 OFFSET $1
 `
 
@@ -102,6 +104,7 @@ func (q *Queries) GetQuoteByOffset(ctx context.Context, offset int32) (SpaPkmsQu
 		&i.Category,
 		pq.Array(&i.Tags),
 		&i.Added,
+		&i.SourceHash,
 	)
 	return i, err
 }
@@ -119,7 +122,7 @@ func (q *Queries) GetQuoteCount(ctx context.Context) (int64, error) {
 }
 
 const getRandomQuote = `-- name: GetRandomQuote :one
-SELECT id, quote, markdown_formatted, author, source, category, tags, added FROM spa_pkms_quotes
+SELECT id, quote, markdown_formatted, author, source, category, tags, added, source_hash FROM spa_pkms_quotes
 ORDER BY random()
 LIMIT 1
 `
@@ -137,12 +140,13 @@ func (q *Queries) GetRandomQuote(ctx context.Context) (SpaPkmsQuote, error) {
 		&i.Category,
 		pq.Array(&i.Tags),
 		&i.Added,
+		&i.SourceHash,
 	)
 	return i, err
 }
 
 const listQuotes = `-- name: ListQuotes :many
-SELECT id, quote, markdown_formatted, author, source, category, tags, added FROM spa_pkms_quotes
+SELECT id, quote, markdown_formatted, author, source, category, tags, added, source_hash FROM spa_pkms_quotes
 ORDER BY added DESC
 `
 
@@ -166,6 +170,7 @@ func (q *Queries) ListQuotes(ctx context.Context) ([]SpaPkmsQuote, error) {
 			&i.Category,
 			pq.Array(&i.Tags),
 			&i.Added,
+			&i.SourceHash,
 		); err != nil {
 			return nil, err
 		}
@@ -184,7 +189,7 @@ const updateQuote = `-- name: UpdateQuote :one
 UPDATE spa_pkms_quotes
 SET quote = $2, markdown_formatted = $3, author = $4, source = $5, category = $6, tags = $7
 WHERE id = $1
-RETURNING id, quote, markdown_formatted, author, source, category, tags, added
+RETURNING id, quote, markdown_formatted, author, source, category, tags, added, source_hash
 `
 
 type UpdateQuoteParams struct {
@@ -218,6 +223,7 @@ func (q *Queries) UpdateQuote(ctx context.Context, arg UpdateQuoteParams) (SpaPk
 		&i.Category,
 		pq.Array(&i.Tags),
 		&i.Added,
+		&i.SourceHash,
 	)
 	return i, err
 }

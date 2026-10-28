@@ -15,6 +15,12 @@ type Querier interface {
 	// Delete a quote by ID
 	DeleteQuote(ctx context.Context, id int32) error
 	DeleteSpoonEntry(ctx context.Context, id int32) error
+	// The latest revision of one pack, as the exact stored bytes.
+	GetLatestPack(ctx context.Context, packID string) (GetLatestPackRow, error)
+	// One exact revision, as the exact stored bytes.
+	GetPackByHash(ctx context.Context, sha256 string) ([]byte, error)
+	// The stored hash of one revision, to tell an idempotent re-publish from a conflict.
+	GetPackRevisionHash(ctx context.Context, arg GetPackRevisionHashParams) (string, error)
 	// Get a single quote by ID
 	// Will also have a route that handles a random quote, but same query under the hood.
 	GetQuote(ctx context.Context, id int32) (SpaPkmsQuote, error)
@@ -25,6 +31,11 @@ type Querier interface {
 	// Get a random quote
 	GetRandomQuote(ctx context.Context) (SpaPkmsQuote, error)
 	GetSpoonEntry(ctx context.Context, id int32) (SpaSpoonsEntry, error)
+	// Store a new revision. Only pack_raw is written; the table derives everything else.
+	// Returns no row (sql.ErrNoRows) when this (pack_id, generator_version) already exists.
+	InsertPackRevision(ctx context.Context, packRaw []byte) (InsertPackRevisionRow, error)
+	// The latest revision of each pack (highest generator version by semver), without the bytes.
+	ListLatestPacks(ctx context.Context) ([]ListLatestPacksRow, error)
 	// Get all quotes, ordered by newest first
 	// Optional filtering
 	ListQuotes(ctx context.Context) ([]SpaPkmsQuote, error)

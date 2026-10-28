@@ -5,6 +5,7 @@
 package db
 
 import (
+	"encoding/json"
 	"time"
 )
 
@@ -17,6 +18,27 @@ type SpaPkmsQuote struct {
 	Category          *string   `json:"category"`
 	Tags              []string  `json:"tags"`
 	Added             time.Time `json:"added"`
+	SourceHash        *string   `json:"source_hash"`
+}
+
+type SpaPokerPack struct {
+	ID               int64           `json:"id"`
+	PackRaw          []byte          `json:"pack_raw"`
+	Pack             json.RawMessage `json:"pack"`
+	Sha256           string          `json:"sha256"`
+	PackID           string          `json:"pack_id"`
+	Module           string          `json:"module"`
+	Title            string          `json:"title"`
+	SchemaVersion    int32           `json:"schema_version"`
+	GeneratorVersion string          `json:"generator_version"`
+	RulesetID        string          `json:"ruleset_id"`
+	RulesetHash      string          `json:"ruleset_hash"`
+	Seed             string          `json:"seed"`
+	DrillCount       int32           `json:"drill_count"`
+	GenMajor         int32           `json:"gen_major"`
+	GenMinor         int32           `json:"gen_minor"`
+	GenPatch         int32           `json:"gen_patch"`
+	CreatedAt        time.Time       `json:"created_at"`
 }
 
 type SpaSpoonsEntry struct {

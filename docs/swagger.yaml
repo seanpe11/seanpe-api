@@ -19,6 +19,53 @@ definitions:
           type: string
         type: array
     type: object
+  api.PackConflictResponse:
+    properties:
+      generatorVersion:
+        type: string
+      packId:
+        type: string
+      sentSha256:
+        type: string
+      storedSha256:
+        type: string
+    type: object
+  api.PackIndexEntry:
+    properties:
+      drillCount:
+        example: 40
+        type: integer
+      generatorVersion:
+        example: 0.1.0
+        type: string
+      module:
+        example: equity
+        type: string
+      packId:
+        example: flop-draws-01.s42
+        type: string
+      schemaVersion:
+        example: 1
+        type: integer
+      sha256:
+        type: string
+      title:
+        example: Flop draws
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  api.PackPublishResponse:
+    properties:
+      created:
+        type: boolean
+      generatorVersion:
+        type: string
+      packId:
+        type: string
+      sha256:
+        type: string
+    type: object
   db.CreateQuoteParams:
     properties:
       author:
@@ -61,6 +108,8 @@ definitions:
         type: string
       source:
         type: string
+      source_hash:
+        type: string
       tags:
         items:
           type: string
@@ -99,6 +148,116 @@ paths:
       summary: Get notes (placeholder)
       tags:
       - pkms
+  /poker/packs:
+    get:
+      description: The latest revision (highest generator version) of each pack, sorted
+        by packId. Supports If-None-Match.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/api.PackIndexEntry'
+            type: array
+        "304":
+          description: Not modified
+      summary: List drill packs
+      tags:
+      - poker
+  /poker/packs/{packId}:
+    get:
+      description: The latest revision's exact bytes, with ETag = its sha256. Supports
+        If-None-Match.
+      parameters:
+      - description: Pack id, e.g. flop-draws-01.s42
+        in: path
+        name: packId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: The pack (schema owned by poker-drills)
+        "304":
+          description: Not modified
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      summary: Get a drill pack
+      tags:
+      - poker
+    put:
+      consumes:
+      - application/json
+      description: Body is the pack's canonical bytes, stored as sent. 201 for a new
+        revision, 200 if this exact revision is already stored, 409 if it is stored
+        with different bytes.
+      parameters:
+      - description: Pack id; must match the body's packId
+        in: path
+        name: packId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.PackPublishResponse'
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/api.PackPublishResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/api.PackConflictResponse'
+        "413":
+          description: Request Entity Too Large
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Publish a drill pack revision
+      tags:
+      - poker
+  /poker/packs/by-hash/{sha256}:
+    get:
+      description: The revision whose bytes hash to sha256. Its content can never
+        change, so it is cached as immutable.
+      parameters:
+      - description: 64 lowercase hex
+        in: path
+        name: sha256
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: The pack (schema owned by poker-drills)
+        "304":
+          description: Not modified
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      summary: Get one exact pack revision
+      tags:
+      - poker
   /quotes:
     get:
       description: Get all quotes ordered by newest first

@@ -32,6 +32,167 @@
                 }
             }
         },
+        "/poker/packs": {
+            "get": {
+                "description": "The latest revision (highest generator version) of each pack, sorted by packId. Supports If-None-Match.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "poker"
+                ],
+                "summary": "List drill packs",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/api.PackIndexEntry"
+                            }
+                        }
+                    },
+                    "304": {
+                        "description": "Not modified"
+                    }
+                }
+            }
+        },
+        "/poker/packs/by-hash/{sha256}": {
+            "get": {
+                "description": "The revision whose bytes hash to sha256. Its content can never change, so it is cached as immutable.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "poker"
+                ],
+                "summary": "Get one exact pack revision",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "64 lowercase hex",
+                        "name": "sha256",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The pack (schema owned by poker-drills)"
+                    },
+                    "304": {
+                        "description": "Not modified"
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/api.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/poker/packs/{packId}": {
+            "get": {
+                "description": "The latest revision's exact bytes, with ETag = its sha256. Supports If-None-Match.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "poker"
+                ],
+                "summary": "Get a drill pack",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Pack id, e.g. flop-draws-01.s42",
+                        "name": "packId",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The pack (schema owned by poker-drills)"
+                    },
+                    "304": {
+                        "description": "Not modified"
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/api.ErrorResponse"
+                        }
+                    }
+                }
+            },
+            "put": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "Body is the pack's canonical bytes, stored as sent. 201 for a new revision, 200 if this exact revision is already stored, 409 if it is stored with different bytes.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "poker"
+                ],
+                "summary": "Publish a drill pack revision",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Pack id; must match the body's packId",
+                        "name": "packId",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/api.PackPublishResponse"
+                        }
+                    },
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/api.PackPublishResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/api.ErrorResponse"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "$ref": "#/definitions/api.ErrorResponse"
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/api.PackConflictResponse"
+                        }
+                    },
+                    "413": {
+                        "description": "Request Entity Too Large",
+                        "schema": {
+                            "$ref": "#/definitions/api.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
         "/quotes": {
             "get": {
                 "description": "Get all quotes ordered by newest first",
@@ -514,6 +675,75 @@
                 }
             }
         },
+        "api.PackConflictResponse": {
+            "type": "object",
+            "properties": {
+                "generatorVersion": {
+                    "type": "string"
+                },
+                "packId": {
+                    "type": "string"
+                },
+                "sentSha256": {
+                    "type": "string"
+                },
+                "storedSha256": {
+                    "type": "string"
+                }
+            }
+        },
+        "api.PackIndexEntry": {
+            "type": "object",
+            "properties": {
+                "drillCount": {
+                    "type": "integer",
+                    "example": 40
+                },
+                "generatorVersion": {
+                    "type": "string",
+                    "example": "0.1.0"
+                },
+                "module": {
+                    "type": "string",
+                    "example": "equity"
+                },
+                "packId": {
+                    "type": "string",
+                    "example": "flop-draws-01.s42"
+                },
+                "schemaVersion": {
+                    "type": "integer",
+                    "example": 1
+                },
+                "sha256": {
+                    "type": "string"
+                },
+                "title": {
+                    "type": "string",
+                    "example": "Flop draws"
+                },
+                "updatedAt": {
+                    "type": "string"
+                }
+            }
+        },
+        "api.PackPublishResponse": {
+            "type": "object",
+            "properties": {
+                "created": {
+                    "type": "boolean"
+                },
+                "generatorVersion": {
+                    "type": "string"
+                },
+                "packId": {
+                    "type": "string"
+                },
+                "sha256": {
+                    "type": "string"
+                }
+            }
+        },
         "db.CreateQuoteParams": {
             "type": "object",
             "properties": {
@@ -576,6 +806,9 @@
                     "type": "string"
                 },
                 "source": {
+                    "type": "string"
+                },
+                "source_hash": {
                     "type": "string"
                 },
                 "tags": {

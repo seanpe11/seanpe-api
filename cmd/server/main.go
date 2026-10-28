@@ -59,6 +59,10 @@ func main() {
 	// Create Gin router (like express())
 	router := gin.Default()
 
+	// CORS for the poker-trainer PWA. router.Use runs even for unmatched routes, which is
+	// how the browser's OPTIONS preflight gets answered.
+	router.Use(api.CORS(os.Getenv("CORS_ALLOWED_ORIGINS"), os.Getenv("ENVIRONMENT") == "production"))
+
 	// Swagger UI route - access at /swagger/index.html
 	router.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 
@@ -82,6 +86,9 @@ func main() {
 
 		spoonsGroup := v1.Group("/spoons")
 		api.SpoonRouter(spoonsGroup, queries)
+
+		pokerGroup := v1.Group("/poker")
+		api.PokerRouter(pokerGroup, queries)
 	}
 
 	// Root endpoint
